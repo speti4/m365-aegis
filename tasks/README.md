@@ -14,7 +14,7 @@ into a GitHub issue by `scripts/sync-issues.py` — edit the file, never the iss
 <!-- tasks:index:start -->
 _Generated 2026-12-22 — edit the files, not this section._
 
-**State:** 3 backlog (0 ready · 0 blocked · 0 waiting · 3 ideas) · 0 in progress · 126 done · 0 dropped · 15 decisions
+**State:** 2 backlog (0 ready · 0 blocked · 0 waiting · 2 ideas) · 1 in progress · 126 done · 0 dropped · 15 decisions
 
 ### Ready
 
@@ -41,11 +41,14 @@ _none_
 | # | Task | Size | Created |
 |---|---|---|---|
 | 128 | [The hanging-sidecar test independent of the machine's load](backlog/128-the-hanging-sidecar-test-independent-of-the-machines-load.md) | S | 2026-11-02 |
-| 129 | [Build with the .NET 11 SDK, the target framework stays net10.0](backlog/129-build-with-the-dotnet-11-sdk.md) | S | 2026-12-22 |
 
 ### In progress
 
-_none_
+#### M6 Release and team
+
+| # | Task | Started | Plan |
+|---|---|---|---|
+| 129 | [Build with the .NET 11 SDK, the target framework stays net10.0](wip/129-build-with-the-dotnet-11-sdk.md) | 2026-12-22 | `none` |
 
 ### Closed – do not reopen
 

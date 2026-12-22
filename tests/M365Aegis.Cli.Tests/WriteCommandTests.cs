@@ -191,7 +191,7 @@ public sealed class WriteCommandTests
         Assert.Equal(6, exitCode);
         Assert.Contains("failed (line 3, Finance (finance@contoso.com), Send As for Dave Private (dave@example.com))", stdout, StringComparison.Ordinal);
         Assert.Contains("error: 2 of 3 change(s) applied, 1 failed (partial)", stderr, StringComparison.Ordinal);
-        Assert.Equal(["Add-MailboxPermission", "Add-RecipientPermission"], File.ReadAllLines(writes).Select(line => JsonDocument.Parse(line).RootElement.GetProperty("cmdlet").GetString()));
+        Assert.Equal(["Add-MailboxPermission", "Add-RecipientPermission"], File.ReadAllLines(writes).Select(line => JsonElement.Parse(line).GetProperty("cmdlet").GetString()));
     }
 
     [Fact]
