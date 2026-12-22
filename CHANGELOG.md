@@ -9,7 +9,9 @@ not the list. The summary under a heading is written by hand and kept by the gen
 
 <!-- The summary above is written by hand; the list below is generated from tasks/done/ by scripts/changelog.py. -->
 
-No task closed yet.
+### Project housekeeping
+
+- Build with the .NET 11 SDK, the target framework stays net10.0 ([129](https://github.com/speti4/m365-aegis/blob/main/tasks/done/129-build-with-the-dotnet-11-sdk.md))
 
 ## 0.3.0 — 2026-11-02
 

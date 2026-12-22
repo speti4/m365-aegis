@@ -14,7 +14,7 @@ into a GitHub issue by `scripts/sync-issues.py` — edit the file, never the iss
 <!-- tasks:index:start -->
 _Generated 2026-12-22 — edit the files, not this section._
 
-**State:** 2 backlog (0 ready · 0 blocked · 0 waiting · 2 ideas) · 1 in progress · 126 done · 0 dropped · 15 decisions
+**State:** 2 backlog (0 ready · 0 blocked · 0 waiting · 2 ideas) · 0 in progress · 127 done · 0 dropped · 15 decisions
 
 ### Ready
 
@@ -44,11 +44,7 @@ _none_
 
 ### In progress
 
-#### M6 Release and team
-
-| # | Task | Started | Plan |
-|---|---|---|---|
-| 129 | [Build with the .NET 11 SDK, the target framework stays net10.0](wip/129-build-with-the-dotnet-11-sdk.md) | 2026-12-22 | `none` |
+_none_
 
 ### Closed – do not reopen
 
@@ -58,6 +54,7 @@ _none_
 
 | # | Task | Closed |
 |---|---|---|
+| 129 | [Build with the .NET 11 SDK, the target framework stays net10.0](done/129-build-with-the-dotnet-11-sdk.md) | 2026-12-22 |
 | 127 | [Typography, surfaces and the change ticket of the design direction (D-015)](done/127-typography-surfaces-and-the-change-ticket-of-the-design-direction.md) | 2026-11-02 |
 | 126 | [Small flow fixes in the window](done/126-small-flow-fixes-in-the-window.md) | 2026-11-02 |
 | 125 | [The user picker on the write cards](done/125-the-user-picker-on-the-write-cards.md) | 2026-11-02 |
@@ -67,9 +64,8 @@ _none_
 | 121 | [Focus management and status announcements in the window, with card headings, ra…](done/121-focus-management-and-status-announcements-in-the-window.md) | 2026-11-02 |
 | 120 | [Lookup errors shown in the card, labeled fields, Enter and Escape on the write …](done/120-lookup-errors-in-the-card-labeled-fields-and-a-complete-confirmation-step.md) | 2026-11-02 |
 | 111 | [The doctor reads the account's Entra roles for the permissions table's role col…](done/111-doctor-reads-the-entra-roles-from-the-token-for-the-role-column.md) | 2026-11-02 |
-| 118 | [A skipped snapshot domain's note in the window's words on the access cards](done/118-skipped-domain-note-in-the-windows-words.md) | 2026-11-01 |
 
-_116 more in `done/`._
+_117 more in `done/`._
 
 ### Decisions
 

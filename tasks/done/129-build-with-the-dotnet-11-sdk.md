@@ -3,6 +3,8 @@ size: S
 origin: session 2026-12-22
 created: 2026-12-22
 started: 2026-12-22
+closed: 2026-12-22
+changelog: housekeeping
 plan: none
 milestone: M6 Release and team
 ---
@@ -40,7 +42,7 @@ the .NET 10 runtime, the docs name the new SDK, and #194 is merged or closed.
    runtime has to be there for the tests and the smoke runs)
 4. [x] Update the docs above
 5. [x] Run the checks of CONTRIBUTING.md and a release dry run; check the `runtimeconfig.json` of the published exes
-6. [ ] Open the pull request, and close #194 as superseded once it is merged
+6. [x] Open the pull request, and close #194 as superseded once it is merged
 
 ## Log
 
@@ -51,6 +53,7 @@ the .NET 10 runtime, the docs name the new SDK, and #194 is merged or closed.
 - 2026-12-22 — `LangVersion` went from `latest` to `14.0`: with the new SDK `latest` would mean C# 15 on a `net10.0`
   target. `AnalysisLevel` stays `latest-recommended`, so new rules keep arriving with the SDK.
 - 2026-12-22 — no workflow change: the CI runners already have the 10.0.16 runtime.
+- 2026-12-22 — #198 merged with every CI job green, #194 closed as superseded. No follow-up.
 
 ## Deviations from the plan
 
@@ -80,5 +83,5 @@ the .NET 10 runtime, the docs name the new SDK, and #194 is merged or closed.
 - [x] every follow-up is a `backlog/` file (`/tasks add`, approved by the owner) or deleted with a reason in the Log
 - [x] every doc under *Docs that move* changed in this change
 - [x] Verification written, dated
-- [ ] `tasks_check` green, README index regenerated
-- [ ] moved to `done/` with `closed: YYYY-MM-DD`
+- [x] `tasks_check` green, README index regenerated
+- [x] moved to `done/` with `closed: 2026-12-22`
