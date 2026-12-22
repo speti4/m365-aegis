@@ -34,30 +34,51 @@ the .NET 10 runtime, the docs name the new SDK, and #194 is merged or closed.
 
 ## Steps
 
-1. [ ] Install the .NET 11 SDK next to the 10 one and move the pin in `global.json`
-2. [ ] Build, collect every new analyzer finding and fix it, CA2026 in `WriteCommandTests.cs` first
-3. [ ] Check the lock files with `dotnet restore --locked-mode` and the CI jobs that install the SDK (the .NET 10
+1. [x] Install the .NET 11 SDK next to the 10 one and move the pin in `global.json`
+2. [x] Build, collect every new analyzer finding and fix it, CA2026 in `WriteCommandTests.cs` first
+3. [x] Check the lock files with `dotnet restore --locked-mode` and the CI jobs that install the SDK (the .NET 10
    runtime has to be there for the tests and the smoke runs)
-4. [ ] Update the docs above
-5. [ ] Run the checks of CONTRIBUTING.md and a release dry run; check the `runtimeconfig.json` of the published exes
+4. [x] Update the docs above
+5. [x] Run the checks of CONTRIBUTING.md and a release dry run; check the `runtimeconfig.json` of the published exes
 6. [ ] Open the pull request, and close #194 as superseded once it is merged
 
 ## Log
 
 - 2026-12-22 — promoted. #194 fails in the `dotnet` and `windows` jobs with one error, CA2026.
+- 2026-12-22 — SDK 11.0.101 installed next to 10.0.405; the pin moved from 10.0.402 to 11.0.101, `rollForward` unchanged.
+- 2026-12-22 — CA2026 at `WriteCommandTests.cs:194` was the only new finding: `JsonElement.Parse(line)` fixes it, and
+  the full build has no other. The `using JsonDocument` call sites are not reported and stay.
+- 2026-12-22 — `LangVersion` went from `latest` to `14.0`: with the new SDK `latest` would mean C# 15 on a `net10.0`
+  target. `AnalysisLevel` stays `latest-recommended`, so new rules keep arriving with the SDK.
+- 2026-12-22 — no workflow change: the CI runners already have the 10.0.16 runtime.
 
 ## Deviations from the plan
 
-- none yet
+- `docs/development.md` said `rollForward: latestFeature` holds the SDK's feature band. It takes the newest installed
+  SDK of the same major and minor version (CI built with 10.0.405 on the 10.0.402 pin), so the sentence is corrected.
 
 ## Verification
 
-- not yet
+- 2026-12-22, locally on Windows 11 with SDK 11.0.101:
+  - `dotnet restore --locked-mode` passes and no `packages.lock.json` changed; `dotnet format --verify-no-changes` is
+    clean; the full `dotnet build -c Release`, front end included, has 0 warnings and 0 errors.
+  - `dotnet test` with coverage: 1658 passed, 0 failed, 0 skipped (Core 1228, Cli 430), on the first run. The gate
+    holds: Core 6881/6881 lines and 3491/3491 branches, Cli 2159/2159 and 550/550.
+  - Dependency checks: 0 vulnerable NuGet packages, nuget-license without a finding, 20 npm packages all on the
+    allowlist, `npm audit --omit=dev` 0, zizmor no findings (offline mode). `check-fixtures.py` and
+    `changelog.py --check` pass. Front end: lint, typecheck and `test:coverage` (100%) pass.
+  - `Invoke-Pester -Path tests/release`: 10 passed, 2 skipped (they trust a certificate, which needs an elevated
+    session; the `windows` job runs them). `release.ps1 -DryRun`, signed with a throwaway certificate: passes, 15 MB
+    unpacked, 6.3 MB zip. No certificate was left in a certificate store.
+  - The zip of the same script, unpacked: `m365-aegis.runtimeconfig.json` names `net10.0` and `Microsoft.NETCore.App`
+    10.0.0, `m365-aegis-gui.runtimeconfig.json` the same and `Microsoft.WindowsDesktop.App` 10.0.0. `m365-aegis.exe
+    doctor --offline` exits 0 and reports the 10.0.16 runtimes; `m365-aegis-gui.exe --smoke` exits 0, ready after 913 ms.
+  - No sign-in and no contact with a tenant. The CI result is in the pull request.
 
 ## Closing checklist
 
-- [ ] every follow-up is a `backlog/` file (`/tasks add`, approved by the owner) or deleted with a reason in the Log
-- [ ] every doc under *Docs that move* changed in this change
-- [ ] Verification written, dated
+- [x] every follow-up is a `backlog/` file (`/tasks add`, approved by the owner) or deleted with a reason in the Log
+- [x] every doc under *Docs that move* changed in this change
+- [x] Verification written, dated
 - [ ] `tasks_check` green, README index regenerated
 - [ ] moved to `done/` with `closed: YYYY-MM-DD`

@@ -38,8 +38,9 @@ never under the repo; `.gitignore` keeps `config.json`, `msal-cache*.bin` and ce
 
 On Windows 11 you need:
 
-- The .NET 10 SDK, in the version `global.json` names (`winget install Microsoft.DotNet.SDK.10`); the build
-  rolls forward within the feature band.
+- The .NET 11 SDK, in the version `global.json` names or a later 11.0 one (`winget install Microsoft.DotNet.SDK.11`).
+- The .NET 10 Desktop Runtime (`winget install Microsoft.DotNet.DesktopRuntime.10`): the projects target .NET 10, so
+  the tests and the exes run on it, and the .NET 11 SDK does not bring it.
 - Node 24 (`.node-version`; `winget install OpenJS.NodeJS.LTS`) for the front end under `gui/web`.
 - PowerShell 7.6 or later (`winget install Microsoft.PowerShell`) and the `ExchangeOnlineManagement` module 3.10
   or later (`Install-Module ExchangeOnlineManagement -Scope CurrentUser`) for the Exchange Online sidecar; the

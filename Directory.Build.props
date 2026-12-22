@@ -15,7 +15,8 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <LangVersion>latest</LangVersion>
+    <!-- The C# of the target framework: the SDK of global.json is newer, and its `latest` would be C# 15. -->
+    <LangVersion>14.0</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- Every warning is an error: the analyzers at the recommended level, the code style of .editorconfig in the

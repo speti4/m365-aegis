@@ -1722,8 +1722,13 @@ dependencies or the workflows, the same checks run locally (CONTRIBUTING.md, "Ch
 
 ### The .NET SDK and the packages
 
-`global.json` pins the SDK's feature band (`rollForward: latestFeature`), so a newer band and its new analyzer
-rules cannot turn CI red without a pull request; dependabot's `dotnet-sdk` ecosystem proposes the bump.
+`global.json` pins the SDK's major version and the lowest version accepted (`rollForward: latestFeature` takes the
+newest 11.0 SDK installed), so a new major and its analyzer rules cannot turn CI red without a pull request;
+dependabot's `dotnet-sdk` ecosystem proposes the bump.
+The SDK (.NET 11) is newer than the target framework on purpose: it only builds, and brings the current compiler and
+analyzers, while the projects stay on `net10.0` (D-002), so the exes and the tests run on the .NET 10 runtime, which a
+machine that builds needs next to the SDK (task 129). `LangVersion` is fixed at 14.0, the C# of .NET 10, because
+`latest` would follow the SDK to C# 15, which a `net10.0` target does not support.
 `Directory.Packages.props` holds every package version (central package management, transitive pinning on) with
 a one-line reason; a project names a package without a version. `Directory.Build.props` turns every warning
 into an error, the analyzers to `latest-recommended`, the code style of `.editorconfig` into the build and
